@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: argocd-app
+  namespace: default
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: argocd-app
+  template:
+    metadata:
+      labels:
+        app: argocd-app
+    spec:
+      containers:
+      - name: argocd-app
+        image: ivanluketic2002/argocd-app:1.0.0
+        ports:
+        - containerPort: 8000
+        env:
+        - name: APP_VERSION
+          value: "1.0.0"
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 8000
+          initialDelaySeconds: 5
+          periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: argocd-app
+  namespace: default
+spec:
+  selector:
+    app: argocd-app
+  ports:
+  - port: 80
+    targetPort: 8000
+  type: ClusterIP
