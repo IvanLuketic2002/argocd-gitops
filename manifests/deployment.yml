@@ -15,12 +15,12 @@ spec:
     spec:
       containers:
       - name: argocd-app
-        image: ivanluketic2002/argocd-app:1.0.0
+        image: ivanluketic2002/argocd-app:latest
         ports:
         - containerPort: 8000
         env:
         - name: APP_VERSION
-          value: "1.0.0"
+          value: "2.0.0"
         readinessProbe:
           httpGet:
             path: /health
